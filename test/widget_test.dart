@@ -906,7 +906,6 @@ void main() {
       find.byKey(const Key('profile_edit_name_field')),
       'أحمد محمود',
     );
-    await tester.tap(find.byKey(const Key('profile_avatar_color_2')));
     await tester.tap(find.byKey(const Key('profile_edit_save_btn')));
     await tester.pumpAndSettle();
     expect(find.text('أحمد محمود'), findsOneWidget);

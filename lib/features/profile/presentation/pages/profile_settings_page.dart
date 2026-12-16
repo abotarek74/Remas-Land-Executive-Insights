@@ -204,56 +204,6 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      Text(
-                        l10n.profileEditAvatarLabel,
-                        style: context.textTheme.labelMedium?.copyWith(
-                          color: context.semanticColors.textSecondary,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: List.generate(
-                          ProfileIdentityCard.avatarPalette.length,
-                          (index) {
-                            final color =
-                                ProfileIdentityCard.avatarPalette[index];
-                            final isSelected = selectedColorIndex == index;
-                            return Padding(
-                              padding:
-                                  const EdgeInsetsDirectional.only(end: 10),
-                              child: InkWell(
-                                key: Key('profile_avatar_color_$index'),
-                                onTap: () => setSheetState(
-                                  () => selectedColorIndex = index,
-                                ),
-                                borderRadius: BorderRadius.circular(999),
-                                child: Container(
-                                  width: 34,
-                                  height: 34,
-                                  decoration: BoxDecoration(
-                                    color: color,
-                                    shape: BoxShape.circle,
-                                    border: isSelected
-                                        ? Border.all(
-                                            color: context.colorScheme.primary,
-                                            width: 3,
-                                          )
-                                        : null,
-                                  ),
-                                  child: isSelected
-                                      ? const Icon(
-                                          Icons.check_rounded,
-                                          size: 16,
-                                          color: AppColors.white,
-                                        )
-                                      : null,
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: 16),
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,
