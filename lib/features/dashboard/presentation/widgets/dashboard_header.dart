@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:remas_land_executive_insights/core/utils/extensions.dart';
 import 'package:remas_land_executive_insights/themes/app_colors.dart';
@@ -9,10 +12,18 @@ class DashboardHeader extends StatelessWidget {
     required this.onToggleLanguage,
     required this.onNotificationsPressed,
     super.key,
+    this.avatarImagePath,
+    this.initials,
+    this.displayName,
+    this.roleTitle,
   });
 
   final VoidCallback onToggleLanguage;
   final VoidCallback onNotificationsPressed;
+  final String? avatarImagePath;
+  final String? initials;
+  final String? displayName;
+  final String? roleTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -44,15 +55,32 @@ class DashboardHeader extends StatelessWidget {
                     color: isDark ? AppColors.primaryBlue : AppColors.deepNavy,
                     shape: BoxShape.circle,
                   ),
-                  child: Text(
-                    l10n.dashboardUserInitials,
-                    style: AppTypography.kpiStyle(
-                      context,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.white,
-                    ),
-                  ),
+                  child: avatarImagePath != null &&
+                          (kIsWeb || File(avatarImagePath!).existsSync())
+                      ? ClipOval(
+                          child: kIsWeb
+                              ? Image.network(
+                                  avatarImagePath!,
+                                  width: 40,
+                                  height: 40,
+                                  fit: BoxFit.cover,
+                                )
+                              : Image.file(
+                                  File(avatarImagePath!),
+                                  width: 40,
+                                  height: 40,
+                                  fit: BoxFit.cover,
+                                ),
+                        )
+                      : Text(
+                          initials ?? l10n.dashboardUserInitials,
+                          style: AppTypography.kpiStyle(
+                            context,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.white,
+                          ),
+                        ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -74,7 +102,7 @@ class DashboardHeader extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            l10n.dashboardUserName,
+                            displayName ?? l10n.dashboardUserName,
                             style: textTheme.titleSmall?.copyWith(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
@@ -91,7 +119,7 @@ class DashboardHeader extends StatelessWidget {
                               borderRadius: BorderRadius.circular(999),
                             ),
                             child: Text(
-                              l10n.dashboardRoleLabel,
+                              roleTitle ?? l10n.dashboardRoleLabel,
                               style: textTheme.labelSmall?.copyWith(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,

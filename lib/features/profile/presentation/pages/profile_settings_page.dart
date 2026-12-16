@@ -13,6 +13,7 @@ import 'package:remas_land_executive_insights/features/profile/presentation/widg
 import 'package:remas_land_executive_insights/features/profile/presentation/widgets/profile_identity_card.dart';
 import 'package:remas_land_executive_insights/features/profile/presentation/widgets/profile_section_card.dart';
 import 'package:remas_land_executive_insights/routing/route_names.dart';
+import 'package:remas_land_executive_insights/shared/widgets/executive_refresh_wrapper.dart';
 import 'package:remas_land_executive_insights/themes/app_colors.dart';
 import 'package:remas_land_executive_insights/themes/app_typography.dart';
 import 'package:remas_land_executive_insights/themes/theme_controller.dart';
@@ -389,7 +390,7 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
                         .pushNamed(RouteNames.notifications),
                   ),
                   Expanded(
-                    child: RefreshIndicator(
+                    child: ExecutiveRefreshWrapper(
                       onRefresh: _handleRefresh,
                       child: SingleChildScrollView(
                         physics: const AlwaysScrollableScrollPhysics(),

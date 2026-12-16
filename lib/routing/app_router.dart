@@ -11,6 +11,7 @@ import 'package:remas_land_executive_insights/features/analytics/presentation/pa
 import 'package:remas_land_executive_insights/features/auth/presentation/pages/login_page.dart';
 import 'package:remas_land_executive_insights/features/dashboard/presentation/pages/dashboard_page.dart';
 import 'package:remas_land_executive_insights/features/notifications/presentation/pages/notifications_center_page.dart';
+import 'package:remas_land_executive_insights/features/profile/presentation/controllers/profile_controller.dart';
 import 'package:remas_land_executive_insights/features/profile/presentation/pages/profile_settings_page.dart';
 import 'package:remas_land_executive_insights/features/reports/presentation/pages/report_details_page.dart';
 import 'package:remas_land_executive_insights/features/reports/presentation/pages/reports_center_page.dart';
@@ -22,10 +23,12 @@ class AppRouter {
   const AppRouter({
     required this.localeController,
     required this.themeController,
+    this.profileController,
   });
 
   final LocaleController localeController;
   final ThemeController themeController;
+  final ProfileController? profileController;
 
   Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -43,6 +46,7 @@ class AppRouter {
           settings: settings,
           builder: (_) => DashboardPage(
             localeController: localeController,
+            profileController: profileController,
           ),
         );
       case RouteNames.analytics:
@@ -124,6 +128,7 @@ class AppRouter {
           builder: (_) => ProfileSettingsPage(
             localeController: localeController,
             themeController: themeController,
+            controller: profileController,
           ),
         );
       default:

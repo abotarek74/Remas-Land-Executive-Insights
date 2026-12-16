@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:remas_land_executive_insights/core/localization/locale_controller.dart';
 import 'package:remas_land_executive_insights/core/utils/extensions.dart';
 import 'package:remas_land_executive_insights/routing/route_names.dart';
+import 'package:remas_land_executive_insights/shared/widgets/executive_refresh_wrapper.dart';
 import 'package:remas_land_executive_insights/themes/app_colors.dart';
 import 'package:remas_land_executive_insights/themes/app_typography.dart';
 
@@ -224,9 +225,7 @@ class _NotificationsCenterPageState extends State<NotificationsCenterPage> {
                     ),
                   ),
                   Expanded(
-                    child: RefreshIndicator(
-                      onRefresh: () async =>
-                          Future<void>.delayed(const Duration(milliseconds: 350)),
+                    child: ExecutiveRefreshWrapper(
                       child: SingleChildScrollView(
                         physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),

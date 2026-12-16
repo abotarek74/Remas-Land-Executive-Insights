@@ -12,6 +12,7 @@ import 'package:remas_land_executive_insights/features/reports/presentation/widg
 import 'package:remas_land_executive_insights/features/reports/presentation/widgets/report_detail_regional_table_card.dart';
 import 'package:remas_land_executive_insights/features/reports/presentation/widgets/report_detail_weekly_chart_card.dart';
 import 'package:remas_land_executive_insights/routing/route_names.dart';
+import 'package:remas_land_executive_insights/shared/widgets/executive_refresh_wrapper.dart';
 import 'package:remas_land_executive_insights/themes/app_colors.dart';
 
 /// Report Details & Preview screen converted from the official Stitch HTML design.
@@ -245,8 +246,10 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                 ),
               ),
               Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+                child: ExecutiveRefreshWrapper(
+                  child: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -336,6 +339,7 @@ class _ReportDetailsPageState extends State<ReportDetailsPage> {
                       ),
                     ],
                   ),
+                ),
                 ),
               ),
             ],

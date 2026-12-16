@@ -11,6 +11,7 @@ import 'package:remas_land_executive_insights/features/reports/presentation/widg
 import 'package:remas_land_executive_insights/features/reports/presentation/widgets/reports_filter_bar.dart';
 import 'package:remas_land_executive_insights/features/reports/presentation/widgets/reports_header.dart';
 import 'package:remas_land_executive_insights/routing/route_names.dart';
+import 'package:remas_land_executive_insights/shared/widgets/executive_refresh_wrapper.dart';
 import 'package:remas_land_executive_insights/themes/app_colors.dart';
 import 'package:remas_land_executive_insights/themes/app_typography.dart';
 import 'package:remas_land_executive_insights/themes/theme_controller.dart';
@@ -142,9 +143,7 @@ class _ReportsCenterPageState extends State<ReportsCenterPage> {
                       _ => l10n.reportsCountMany(items.length),
                     };
 
-                    return RefreshIndicator(
-                      onRefresh: () async =>
-                          Future<void>.delayed(const Duration(milliseconds: 350)),
+                    return ExecutiveRefreshWrapper(
                       child: SingleChildScrollView(
                         physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),

@@ -14,7 +14,9 @@ import 'package:remas_land_executive_insights/features/dashboard/presentation/wi
 import 'package:remas_land_executive_insights/features/dashboard/presentation/widgets/executive_insights_section.dart';
 import 'package:remas_land_executive_insights/features/dashboard/presentation/widgets/revenue_trend_chart_card.dart';
 import 'package:remas_land_executive_insights/features/dashboard/presentation/widgets/sales_performance_card.dart';
+import 'package:remas_land_executive_insights/features/profile/presentation/controllers/profile_controller.dart';
 import 'package:remas_land_executive_insights/routing/route_names.dart';
+import 'package:remas_land_executive_insights/shared/widgets/executive_refresh_wrapper.dart';
 
 /// Executive Overview (Dashboard) screen converted from the official Stitch HTML design.
 class DashboardPage extends StatefulWidget {
@@ -22,10 +24,12 @@ class DashboardPage extends StatefulWidget {
     required this.localeController,
     super.key,
     this.controller,
+    this.profileController,
   });
 
   final LocaleController localeController;
   final DashboardController? controller;
+  final ProfileController? profileController;
 
   @override
   State<DashboardPage> createState() => _DashboardPageState();
@@ -85,19 +89,34 @@ class _DashboardPageState extends State<DashboardPage> {
           constraints: const BoxConstraints(maxWidth: 448),
           child: Column(
             children: [
-              DashboardHeader(
-                onToggleLanguage: widget.localeController.toggleLocale,
-                onNotificationsPressed: () =>
-                    _navigateToRoute(RouteNames.notifications),
-              ),
+              if (widget.profileController != null)
+                AnimatedBuilder(
+                  animation: widget.profileController!,
+                  builder: (context, _) {
+                    final profile = widget.profileController!.profile;
+                    return DashboardHeader(
+                      onToggleLanguage: widget.localeController.toggleLocale,
+                      onNotificationsPressed: () =>
+                          _navigateToRoute(RouteNames.notifications),
+                      avatarImagePath: profile.avatarImagePath,
+                      initials: profile.initials,
+                      displayName: profile.displayName,
+                      roleTitle: profile.roleTitle,
+                    );
+                  },
+                )
+              else
+                DashboardHeader(
+                  onToggleLanguage: widget.localeController.toggleLocale,
+                  onNotificationsPressed: () =>
+                      _navigateToRoute(RouteNames.notifications),
+                ),
               Expanded(
                 child: AnimatedBuilder(
                   animation: _controller,
                   builder: (context, _) {
                     final overview = _controller.overview;
-                    return RefreshIndicator(
-                      onRefresh: () async =>
-                          Future<void>.delayed(const Duration(milliseconds: 350)),
+                    return ExecutiveRefreshWrapper(
                       child: SingleChildScrollView(
                         physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.fromLTRB(16, 20, 16, 40),

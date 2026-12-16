@@ -78,7 +78,8 @@ class ProfileIdentityCard extends StatelessWidget {
                     color: resolvedAvatarColor,
                     shape: BoxShape.circle,
                   ),
-                  child: avatarImagePath != null
+                  child: avatarImagePath != null &&
+                          (kIsWeb || File(avatarImagePath!).existsSync())
                       ? ClipOval(
                           child: kIsWeb
                               ? Image.network(
