@@ -245,7 +245,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginBiometricButton.
   ///
   /// In en, this message translates to:
-  /// **'Sign in with Fingerprint / Face ID'**
+  /// **'Sign in with Fingerprint'**
   String get loginBiometricButton;
 
   /// No description provided for @login2faHeading.
@@ -307,6 +307,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Native biometric authentication will be enabled once connected to an authentication service.'**
   String get loginBiometricNotConnectedNotice;
+
+  /// No description provided for @loginBiometricReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify with fingerprint to access Remas Land'**
+  String get loginBiometricReason;
+
+  /// No description provided for @loginBiometricUnavailableNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric authentication is not supported or unavailable on this device.'**
+  String get loginBiometricUnavailableNotice;
+
+  /// No description provided for @loginBiometricNotEnrolledNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'No fingerprint is enrolled on this device.'**
+  String get loginBiometricNotEnrolledNotice;
+
+  /// No description provided for @loginBiometricCanceledNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric authentication was canceled.'**
+  String get loginBiometricCanceledNotice;
+
+  /// No description provided for @loginBiometricFailedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric verification failed. Please try again.'**
+  String get loginBiometricFailedNotice;
+
+  /// No description provided for @loginBiometricNoSessionNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric verification succeeded, but no securely stored session is linked yet. Please sign in with email and password.'**
+  String get loginBiometricNoSessionNotice;
 
   /// No description provided for @dashboardGreeting.
   ///

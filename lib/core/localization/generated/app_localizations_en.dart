@@ -84,7 +84,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginOrQuickAccess => 'Or quick sign-in';
 
   @override
-  String get loginBiometricButton => 'Sign in with Fingerprint / Face ID';
+  String get loginBiometricButton => 'Sign in with Fingerprint';
 
   @override
   String get login2faHeading => 'Two-Factor Verification (2FA)';
@@ -122,6 +122,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get loginBiometricNotConnectedNotice =>
       'Native biometric authentication will be enabled once connected to an authentication service.';
+
+  @override
+  String get loginBiometricReason =>
+      'Verify with fingerprint to access Remas Land';
+
+  @override
+  String get loginBiometricUnavailableNotice =>
+      'Biometric authentication is not supported or unavailable on this device.';
+
+  @override
+  String get loginBiometricNotEnrolledNotice =>
+      'No fingerprint is enrolled on this device.';
+
+  @override
+  String get loginBiometricCanceledNotice =>
+      'Biometric authentication was canceled.';
+
+  @override
+  String get loginBiometricFailedNotice =>
+      'Biometric verification failed. Please try again.';
+
+  @override
+  String get loginBiometricNoSessionNotice =>
+      'Biometric verification succeeded, but no securely stored session is linked yet. Please sign in with email and password.';
 
   @override
   String get dashboardGreeting => 'Good Morning,';

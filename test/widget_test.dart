@@ -11,6 +11,9 @@ import 'package:remas_land_executive_insights/features/analytics/presentation/pa
 import 'package:remas_land_executive_insights/features/analytics/presentation/pages/performance_targets_page.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/pages/product_analytics_page.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/pages/sales_analytics_page.dart';
+import 'package:remas_land_executive_insights/features/auth/data/services/local_auth_biometric_service.dart';
+import 'package:remas_land_executive_insights/features/auth/domain/entities/biometric_auth_result.dart';
+import 'package:remas_land_executive_insights/features/auth/domain/repositories/auth_session_repository.dart';
 import 'package:remas_land_executive_insights/features/auth/presentation/pages/login_page.dart';
 import 'package:remas_land_executive_insights/features/dashboard/presentation/pages/dashboard_page.dart';
 import 'package:remas_land_executive_insights/features/notifications/presentation/pages/notifications_center_page.dart';
@@ -1130,4 +1133,131 @@ void main() {
     expect(find.byType(LoginPage), findsOneWidget);
     expect(find.byType(DashboardPage), findsNothing);
   });
+
+  testWidgets(
+      'Biometric login handles canceled, unavailable, notEnrolled, failed, and requires a stored session on success',
+      (WidgetTester tester) async {
+    final localeController = LocaleController();
+    final themeController = ThemeController(initialMode: ThemeMode.light);
+    final biometricService = _FakeBiometricAuthService();
+    final sessionRepository = _FakeAuthSessionRepository();
+    final router = AppRouter(
+      localeController: localeController,
+      themeController: themeController,
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(locale: localeController.locale),
+        locale: localeController.locale,
+        supportedLocales: LocaleController.supportedLocales,
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        onGenerateRoute: router.onGenerateRoute,
+        home: LoginPage(
+          localeController: localeController,
+          themeController: themeController,
+          biometricService: biometricService,
+          sessionRepository: sessionRepository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final bioBtn = find.byKey(const Key('biometric_login_btn'));
+    await tester.ensureVisible(bioBtn);
+
+    // 1. Unavailable biometrics
+    biometricService.nextResult = const BiometricAuthResult(
+      status: BiometricAuthStatus.unavailable,
+    );
+    await tester.tap(bioBtn);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('المصادقة البيومترية غير مدعومة أو غير متاحة على هذا الجهاز.'),
+      findsOneWidget,
+    );
+
+    // 2. Not enrolled
+    biometricService.nextResult = const BiometricAuthResult(
+      status: BiometricAuthStatus.notEnrolled,
+    );
+    await tester.tap(bioBtn);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('لا توجد بصمة إصبع مسجلة على هذا الجهاز.'),
+      findsOneWidget,
+    );
+
+    // 3. Canceled
+    biometricService.nextResult = const BiometricAuthResult(
+      status: BiometricAuthStatus.canceled,
+    );
+    await tester.tap(bioBtn);
+    await tester.pumpAndSettle();
+    expect(find.text('تم إلغاء التحقق البيومتري.'), findsOneWidget);
+
+    // 4. Failed
+    biometricService.nextResult = const BiometricAuthResult(
+      status: BiometricAuthStatus.failed,
+    );
+    await tester.tap(bioBtn);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('تعذر التحقق من البصمة. يرجى المحاولة مرة أخرى.'),
+      findsOneWidget,
+    );
+
+    // 5. Biometric success WITHOUT stored session -> does NOT enter Dashboard
+    biometricService.nextResult = const BiometricAuthResult(
+      status: BiometricAuthStatus.success,
+    );
+    sessionRepository.hasSession = false;
+    await tester.tap(bioBtn);
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'تم التحقق البيومتري بنجاح، ولكن لا توجد جلسة مصادقة مخزنة بأمان لربطها بعد. يرجى تسجيل الدخول بالبريد الإلكتروني وكلمة المرور.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.byType(DashboardPage), findsNothing);
+
+    // 6. Biometric success WITH stored & enabled session -> enters Dashboard
+    sessionRepository.hasSession = true;
+    sessionRepository.biometricEnabled = true;
+    await tester.tap(bioBtn);
+    await tester.pumpAndSettle();
+    expect(find.byType(DashboardPage), findsOneWidget);
+  });
+}
+
+class _FakeBiometricAuthService implements BiometricAuthService {
+  BiometricAvailability availability = BiometricAvailability.available;
+  BiometricAuthResult nextResult = const BiometricAuthResult(
+    status: BiometricAuthStatus.unavailable,
+  );
+
+  @override
+  Future<BiometricAvailability> checkAvailability() async => availability;
+
+  @override
+  Future<BiometricAuthResult> authenticate({
+    required String localizedReason,
+  }) async {
+    return nextResult;
+  }
+}
+
+class _FakeAuthSessionRepository implements AuthSessionRepository {
+  bool hasSession = false;
+  bool biometricEnabled = false;
+
+  @override
+  Future<bool> hasStoredSession() async => hasSession;
+
+  @override
+  Future<bool> isBiometricUnlockEnabled() async => biometricEnabled;
 }

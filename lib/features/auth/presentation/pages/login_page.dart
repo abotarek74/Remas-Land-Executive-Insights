@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:remas_land_executive_insights/core/localization/locale_controller.dart';
 import 'package:remas_land_executive_insights/core/utils/extensions.dart';
+import 'package:remas_land_executive_insights/features/auth/data/repositories/in_memory_auth_session_repository.dart';
+import 'package:remas_land_executive_insights/features/auth/data/services/local_auth_biometric_service.dart';
+import 'package:remas_land_executive_insights/features/auth/domain/entities/biometric_auth_result.dart';
+import 'package:remas_land_executive_insights/features/auth/domain/repositories/auth_session_repository.dart';
 import 'package:remas_land_executive_insights/features/auth/presentation/widgets/login_brand_hero.dart';
 import 'package:remas_land_executive_insights/features/auth/presentation/widgets/login_credentials_step.dart';
 import 'package:remas_land_executive_insights/routing/route_names.dart';
@@ -13,10 +17,14 @@ class LoginPage extends StatefulWidget {
     required this.localeController,
     required this.themeController,
     super.key,
+    this.biometricService,
+    this.sessionRepository,
   });
 
   final LocaleController localeController;
   final ThemeController themeController;
+  final BiometricAuthService? biometricService;
+  final AuthSessionRepository? sessionRepository;
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -29,6 +37,18 @@ class _LoginPageState extends State<LoginPage> {
 
   bool _obscurePassword = true;
   bool _trustDevice = false;
+  bool _isAuthenticatingBiometric = false;
+
+  late final BiometricAuthService _biometricService;
+  late final AuthSessionRepository _sessionRepository;
+
+  @override
+  void initState() {
+    super.initState();
+    _biometricService = widget.biometricService ?? LocalAuthBiometricService();
+    _sessionRepository =
+        widget.sessionRepository ?? const InMemoryAuthSessionRepository();
+  }
 
   @override
   void dispose() {
@@ -67,6 +87,50 @@ class _LoginPageState extends State<LoginPage> {
     }
     FocusScope.of(context).unfocus();
     Navigator.of(context).pushReplacementNamed(RouteNames.dashboard);
+  }
+
+  Future<void> _handleBiometricLogin() async {
+    if (_isAuthenticatingBiometric) {
+      return;
+    }
+    final l10n = context.l10n;
+    setState(() => _isAuthenticatingBiometric = true);
+    try {
+      final result = await _biometricService.authenticate(
+        localizedReason: l10n.loginBiometricReason,
+      );
+      if (!mounted) {
+        return;
+      }
+
+      switch (result.status) {
+        case BiometricAuthStatus.success:
+          final hasSession = await _sessionRepository.hasStoredSession();
+          final biometricEnabled =
+              await _sessionRepository.isBiometricUnlockEnabled();
+          if (!mounted) {
+            return;
+          }
+          if (hasSession && biometricEnabled) {
+            Navigator.of(context).pushReplacementNamed(RouteNames.dashboard);
+          } else {
+            _showNotice(l10n.loginBiometricNoSessionNotice);
+          }
+        case BiometricAuthStatus.canceled:
+          _showNotice(l10n.loginBiometricCanceledNotice);
+        case BiometricAuthStatus.notEnrolled:
+          _showNotice(l10n.loginBiometricNotEnrolledNotice);
+        case BiometricAuthStatus.unavailable:
+          _showNotice(l10n.loginBiometricUnavailableNotice);
+        case BiometricAuthStatus.failed:
+        case BiometricAuthStatus.error:
+          _showNotice(l10n.loginBiometricFailedNotice);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isAuthenticatingBiometric = false);
+      }
+    }
   }
 
   @override
@@ -150,9 +214,7 @@ class _LoginPageState extends State<LoginPage> {
                                     l10n.loginForgotPasswordNotConnectedNotice,
                                   ),
                                   onContinueTo2fa: _handleSignIn,
-                                  onBiometricPressed: () => _showNotice(
-                                    l10n.loginBiometricNotConnectedNotice,
-                                  ),
+                                  onBiometricPressed: _handleBiometricLogin,
                                 ),
                               ),
                             ),

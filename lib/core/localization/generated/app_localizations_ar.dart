@@ -82,7 +82,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginOrQuickAccess => 'أو الدخول السريع';
 
   @override
-  String get loginBiometricButton => 'الدخول بالبصمة / Face ID';
+  String get loginBiometricButton => 'الدخول بالبصمة';
 
   @override
   String get login2faHeading => 'التحقق الثنائي (2FA)';
@@ -115,7 +115,30 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loginBiometricNotConnectedNotice =>
-      'سيتم تفعيل الدخول بالبصمة أو Face ID عند ربط خدمة المصادقة.';
+      'سيتم تفعيل الدخول بالبصمة عند ربط خدمة المصادقة.';
+
+  @override
+  String get loginBiometricReason =>
+      'تحقق ببصمة الإصبع للوصول إلى منصة ريماس لاند';
+
+  @override
+  String get loginBiometricUnavailableNotice =>
+      'المصادقة البيومترية غير مدعومة أو غير متاحة على هذا الجهاز.';
+
+  @override
+  String get loginBiometricNotEnrolledNotice =>
+      'لا توجد بصمة إصبع مسجلة على هذا الجهاز.';
+
+  @override
+  String get loginBiometricCanceledNotice => 'تم إلغاء التحقق البيومتري.';
+
+  @override
+  String get loginBiometricFailedNotice =>
+      'تعذر التحقق من البصمة. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get loginBiometricNoSessionNotice =>
+      'تم التحقق البيومتري بنجاح، ولكن لا توجد جلسة مصادقة مخزنة بأمان لربطها بعد. يرجى تسجيل الدخول بالبريد الإلكتروني وكلمة المرور.';
 
   @override
   String get dashboardGreeting => 'صباح الخير،';
