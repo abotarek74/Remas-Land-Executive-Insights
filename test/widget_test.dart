@@ -836,9 +836,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('6 تقارير'), findsOneWidget);
 
-    // Switch to English LTR and Dark theme via header buttons
+    // Switch to English LTR and Dark theme
     await tester.tap(find.byKey(const Key('reports_lang_toggle_btn')));
-    await tester.tap(find.byKey(const Key('reports_theme_toggle_btn')));
+    themeController.setThemeMode(ThemeMode.dark);
     await tester.pumpAndSettle();
 
     expect(find.text('Reports Center'), findsOneWidget);
@@ -898,6 +898,18 @@ void main() {
       Directionality.of(tester.element(find.byType(ProfileSettingsPage))),
       TextDirection.rtl,
     );
+
+    // Edit profile identity & avatar color
+    await tester.tap(find.byKey(const Key('profile_avatar_edit_btn')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('profile_edit_name_field')),
+      'أحمد محمود',
+    );
+    await tester.tap(find.byKey(const Key('profile_avatar_color_2')));
+    await tester.tap(find.byKey(const Key('profile_edit_save_btn')));
+    await tester.pumpAndSettle();
+    expect(find.text('أحمد محمود'), findsOneWidget);
 
     // Toggle notification & biometric checkboxes
     await tester.ensureVisible(

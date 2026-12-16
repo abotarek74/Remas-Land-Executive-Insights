@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:remas_land_executive_insights/core/utils/extensions.dart';
 import 'package:remas_land_executive_insights/themes/app_colors.dart';
-import 'package:remas_land_executive_insights/themes/app_typography.dart';
 
 /// Sticky Profile & Settings header matching the Stitch shared shell.
 class ProfileHeader extends StatelessWidget {
@@ -20,7 +19,6 @@ class ProfileHeader extends StatelessWidget {
     final semantic = context.semanticColors;
     final colorScheme = context.colorScheme;
     final textTheme = context.textTheme;
-    final isDark = context.theme.brightness == Brightness.dark;
 
     return Material(
       color: semantic.dashboardBackground,
@@ -36,25 +34,6 @@ class ProfileHeader extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(
               children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: isDark ? AppColors.primaryBlue : AppColors.deepNavy,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
-                    initials,
-                    style: AppTypography.kpiStyle(
-                      context,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.white,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     l10n.profilePageTitle,

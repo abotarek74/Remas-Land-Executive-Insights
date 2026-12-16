@@ -128,9 +128,6 @@ class _ReportsCenterPageState extends State<ReportsCenterPage> {
             children: [
               ReportsHeader(
                 onToggleLanguage: widget.localeController.toggleLocale,
-                onToggleTheme: () => widget.themeController.toggleThemeMode(
-                  MediaQuery.platformBrightnessOf(context),
-                ),
                 onNotificationsPressed: () =>
                     Navigator.of(context).pushNamed(RouteNames.notifications),
               ),
@@ -145,8 +142,12 @@ class _ReportsCenterPageState extends State<ReportsCenterPage> {
                       _ => l10n.reportsCountMany(items.length),
                     };
 
-                    return SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+                    return RefreshIndicator(
+                      onRefresh: () async =>
+                          Future<void>.delayed(const Duration(milliseconds: 350)),
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -209,6 +210,7 @@ class _ReportsCenterPageState extends State<ReportsCenterPage> {
                             ],
                         ],
                       ),
+                    ),
                     );
                   },
                 ),
