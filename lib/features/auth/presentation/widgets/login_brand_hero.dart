@@ -83,9 +83,11 @@ class LoginBrandHero extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(24, topPadding + 32, 24, 68),
-              child: Column(
+            SizedBox(
+              width: double.infinity,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(24, topPadding + 32, 24, 68),
+                child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
@@ -132,6 +134,7 @@ class LoginBrandHero extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
             ),
           ],
         ),
