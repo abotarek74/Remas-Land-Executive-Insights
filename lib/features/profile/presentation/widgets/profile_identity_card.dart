@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:remas_land_executive_insights/core/utils/extensions.dart';
 import 'package:remas_land_executive_insights/themes/app_colors.dart';
@@ -9,10 +12,28 @@ class ProfileIdentityCard extends StatelessWidget {
     required this.initials,
     required this.email,
     super.key,
+    this.displayName,
+    this.roleTitle,
+    this.avatarColorIndex = 0,
+    this.avatarImagePath,
+    this.onEditPressed,
   });
 
   final String initials;
   final String email;
+  final String? displayName;
+  final String? roleTitle;
+  final int avatarColorIndex;
+  final String? avatarImagePath;
+  final VoidCallback? onEditPressed;
+
+  static const List<Color> avatarPalette = [
+    AppColors.deepNavy,
+    AppColors.primaryBlue,
+    AppColors.success,
+    AppColors.warningOrange,
+    AppColors.danger,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -21,6 +42,10 @@ class ProfileIdentityCard extends StatelessWidget {
     final colorScheme = context.colorScheme;
     final textTheme = context.textTheme;
     final isDark = context.theme.brightness == Brightness.dark;
+
+    final resolvedAvatarColor = avatarColorIndex == 0 && isDark
+        ? AppColors.primaryBlue
+        : avatarPalette[avatarColorIndex % avatarPalette.length];
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -38,22 +63,71 @@ class ProfileIdentityCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 64,
-            height: 64,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.primaryBlue : AppColors.deepNavy,
-              shape: BoxShape.circle,
-            ),
-            child: Text(
-              initials,
-              style: AppTypography.kpiStyle(
-                context,
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: AppColors.white,
-              ),
+          InkWell(
+            key: const Key('profile_avatar_edit_btn'),
+            onTap: onEditPressed,
+            borderRadius: BorderRadius.circular(999),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: 64,
+                  height: 64,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: resolvedAvatarColor,
+                    shape: BoxShape.circle,
+                  ),
+                  child: avatarImagePath != null
+                      ? ClipOval(
+                          child: kIsWeb
+                              ? Image.network(
+                                  avatarImagePath!,
+                                  width: 64,
+                                  height: 64,
+                                  fit: BoxFit.cover,
+                                )
+                              : Image.file(
+                                  File(avatarImagePath!),
+                                  width: 64,
+                                  height: 64,
+                                  fit: BoxFit.cover,
+                                ),
+                        )
+                      : Text(
+                          initials,
+                          style: AppTypography.kpiStyle(
+                            context,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.white,
+                          ),
+                        ),
+                ),
+                if (onEditPressed != null)
+                  PositionedDirectional(
+                    bottom: -2,
+                    end: -2,
+                    child: Container(
+                      width: 22,
+                      height: 22,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: colorScheme.primary,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: semantic.dashboardCard,
+                          width: 2,
+                        ),
+                      ),
+                      child: const Icon(
+                        Icons.edit_rounded,
+                        size: 11,
+                        color: AppColors.white,
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
           const SizedBox(width: 16),
@@ -63,7 +137,7 @@ class ProfileIdentityCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  l10n.dashboardUserName,
+                  displayName ?? l10n.dashboardUserName,
                   style: textTheme.titleMedium?.copyWith(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
@@ -81,7 +155,7 @@ class ProfileIdentityCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
-                    l10n.profileRoleLabel,
+                    roleTitle ?? l10n.profileRoleLabel,
                     style: textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: semantic.onSecondaryContainer,

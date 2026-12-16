@@ -95,8 +95,12 @@ class _DashboardPageState extends State<DashboardPage> {
                   animation: _controller,
                   builder: (context, _) {
                     final overview = _controller.overview;
-                    return SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(16, 20, 16, 40),
+                    return RefreshIndicator(
+                      onRefresh: () async =>
+                          Future<void>.delayed(const Duration(milliseconds: 350)),
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(16, 20, 16, 40),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -137,6 +141,7 @@ class _DashboardPageState extends State<DashboardPage> {
                           ),
                         ],
                       ),
+                    ),
                     );
                   },
                 ),

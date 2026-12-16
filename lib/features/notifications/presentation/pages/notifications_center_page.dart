@@ -224,8 +224,12 @@ class _NotificationsCenterPageState extends State<NotificationsCenterPage> {
                     ),
                   ),
                   Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+                    child: RefreshIndicator(
+                      onRefresh: () async =>
+                          Future<void>.delayed(const Duration(milliseconds: 350)),
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -382,6 +386,7 @@ class _NotificationsCenterPageState extends State<NotificationsCenterPage> {
                         ],
                       ),
                     ),
+                  ),
                   ),
                 ],
               );

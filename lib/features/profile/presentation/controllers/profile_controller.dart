@@ -35,4 +35,28 @@ class ProfileController extends ChangeNotifier {
     _profile = _profile.copyWith(biometricLockEnabled: value);
     notifyListeners();
   }
+
+  void updateIdentity({
+    required String displayName,
+    required String roleTitle,
+    required String email,
+    required String initials,
+    required int avatarColorIndex,
+  }) {
+    _profile = _profile.copyWith(
+      displayName: displayName.trim(),
+      roleTitle: roleTitle.trim(),
+      email: email.trim(),
+      initials: initials.trim().toUpperCase(),
+      avatarColorIndex: avatarColorIndex,
+    );
+    notifyListeners();
+  }
+
+  void updateAvatarImage(String? path) {
+    _profile = path == null
+        ? _profile.copyWith(clearAvatarImage: true)
+        : _profile.copyWith(avatarImagePath: path);
+    notifyListeners();
+  }
 }

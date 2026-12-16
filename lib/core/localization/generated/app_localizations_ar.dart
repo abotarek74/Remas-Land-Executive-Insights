@@ -352,6 +352,39 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileRoleLabel => 'الرئيس التنفيذي';
 
   @override
+  String get profileEditTitle => 'تعديل الملف الشخصي';
+
+  @override
+  String get profileEditNameLabel => 'الاسم الكامل';
+
+  @override
+  String get profileEditRoleLabel => 'المسمى الوظيفي';
+
+  @override
+  String get profileEditEmailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get profileEditAvatarLabel => 'لون الصورة الرمزية';
+
+  @override
+  String get profileEditSaveBtn => 'حفظ التغييرات';
+
+  @override
+  String get profileEditCancelBtn => 'إلغاء';
+
+  @override
+  String get profileEditSavedNotice => 'تم تحديث بيانات الملف الشخصي';
+
+  @override
+  String get profilePickPhotoBtn => 'اختيار صورة';
+
+  @override
+  String get profileViewPhotoBtn => 'عرض الصورة';
+
+  @override
+  String get profileDeletePhotoBtn => 'حذف الصورة';
+
+  @override
   String get profileSecAccount => 'معلومات الحساب';
 
   @override

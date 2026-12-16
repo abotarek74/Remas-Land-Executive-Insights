@@ -236,15 +236,6 @@ class _LoginPageState extends State<LoginPage> {
                                   color: semantic.textSecondary,
                                 ),
                               ),
-                              const SizedBox(height: 2),
-                              Text(
-                                l10n.loginFooterLine2,
-                                textAlign: TextAlign.center,
-                                style: textTheme.bodySmall?.copyWith(
-                                  fontSize: 11,
-                                  color: semantic.textSecondary,
-                                ),
-                              ),
                               const SizedBox(height: 10),
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,

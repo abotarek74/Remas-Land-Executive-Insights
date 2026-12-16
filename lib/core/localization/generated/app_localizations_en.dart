@@ -359,6 +359,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileRoleLabel => 'Chief Executive Officer';
 
   @override
+  String get profileEditTitle => 'Edit Profile';
+
+  @override
+  String get profileEditNameLabel => 'Full Name';
+
+  @override
+  String get profileEditRoleLabel => 'Job Title';
+
+  @override
+  String get profileEditEmailLabel => 'Email Address';
+
+  @override
+  String get profileEditAvatarLabel => 'Avatar Color';
+
+  @override
+  String get profileEditSaveBtn => 'Save Changes';
+
+  @override
+  String get profileEditCancelBtn => 'Cancel';
+
+  @override
+  String get profileEditSavedNotice => 'Profile details updated';
+
+  @override
+  String get profilePickPhotoBtn => 'Choose Photo';
+
+  @override
+  String get profileViewPhotoBtn => 'View Photo';
+
+  @override
+  String get profileDeletePhotoBtn => 'Delete Photo';
+
+  @override
   String get profileSecAccount => 'Account Information';
 
   @override

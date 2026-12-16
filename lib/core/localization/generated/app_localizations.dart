@@ -758,6 +758,72 @@ abstract class AppLocalizations {
   /// **'Chief Executive Officer'**
   String get profileRoleLabel;
 
+  /// No description provided for @profileEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get profileEditTitle;
+
+  /// No description provided for @profileEditNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get profileEditNameLabel;
+
+  /// No description provided for @profileEditRoleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Job Title'**
+  String get profileEditRoleLabel;
+
+  /// No description provided for @profileEditEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get profileEditEmailLabel;
+
+  /// No description provided for @profileEditAvatarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar Color'**
+  String get profileEditAvatarLabel;
+
+  /// No description provided for @profileEditSaveBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get profileEditSaveBtn;
+
+  /// No description provided for @profileEditCancelBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get profileEditCancelBtn;
+
+  /// No description provided for @profileEditSavedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile details updated'**
+  String get profileEditSavedNotice;
+
+  /// No description provided for @profilePickPhotoBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Photo'**
+  String get profilePickPhotoBtn;
+
+  /// No description provided for @profileViewPhotoBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'View Photo'**
+  String get profileViewPhotoBtn;
+
+  /// No description provided for @profileDeletePhotoBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Photo'**
+  String get profileDeletePhotoBtn;
+
   /// No description provided for @profileSecAccount.
   ///
   /// In en, this message translates to:
