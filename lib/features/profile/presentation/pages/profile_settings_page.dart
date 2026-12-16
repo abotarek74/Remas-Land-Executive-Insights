@@ -106,57 +106,62 @@ class _ProfileSettingsPageState extends State<ProfileSettingsPage> {
   void _showPhotoPreviewDialog(String? imagePath, String initials, Color color) {
     showDialog<void>(
       context: context,
+      barrierColor: Colors.black.withValues(alpha: 0.92),
       builder: (dialogContext) {
-        return Dialog(
-          backgroundColor: context.semanticColors.dashboardCard,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+        return Dialog.fullscreen(
+          backgroundColor: Colors.black,
+          child: SafeArea(
+            child: Stack(
               children: [
-                if (imagePath != null)
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: kIsWeb
-                        ? Image.network(
-                            imagePath,
-                            height: 240,
-                            width: 240,
-                            fit: BoxFit.cover,
-                          )
-                        : Image.file(
-                            File(imagePath),
-                            height: 240,
-                            width: 240,
-                            fit: BoxFit.cover,
+                Center(
+                  child: imagePath != null
+                      ? InteractiveViewer(
+                          minScale: 0.8,
+                          maxScale: 4.0,
+                          child: kIsWeb
+                              ? Image.network(
+                                  imagePath,
+                                  fit: BoxFit.contain,
+                                  width: double.infinity,
+                                  height: double.infinity,
+                                )
+                              : Image.file(
+                                  File(imagePath),
+                                  fit: BoxFit.contain,
+                                  width: double.infinity,
+                                  height: double.infinity,
+                                ),
+                        )
+                      : Container(
+                          width: 220,
+                          height: 220,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: color,
+                            shape: BoxShape.circle,
                           ),
-                  )
-                else
-                  Container(
-                    width: 140,
-                    height: 140,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: color,
-                      shape: BoxShape.circle,
+                          child: Text(
+                            initials,
+                            style: AppTypography.kpiStyle(
+                              context,
+                              fontSize: 64,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.white,
+                            ),
+                          ),
+                        ),
+                ),
+                PositionedDirectional(
+                  top: 12,
+                  end: 12,
+                  child: IconButton(
+                    onPressed: () => Navigator.of(dialogContext).pop(),
+                    style: IconButton.styleFrom(
+                      backgroundColor: Colors.white.withValues(alpha: 0.16),
+                      foregroundColor: AppColors.white,
                     ),
-                    child: Text(
-                      initials,
-                      style: AppTypography.kpiStyle(
-                        context,
-                        fontSize: 44,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.white,
-                      ),
-                    ),
+                    icon: const Icon(Icons.close_rounded, size: 24),
                   ),
-                const SizedBox(height: 16),
-                TextButton(
-                  onPressed: () => Navigator.of(dialogContext).pop(),
-                  child: Text(context.l10n.profileEditCancelBtn),
                 ),
               ],
             ),
