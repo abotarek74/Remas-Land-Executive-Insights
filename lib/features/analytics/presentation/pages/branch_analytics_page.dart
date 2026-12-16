@@ -13,6 +13,7 @@ import 'package:remas_land_executive_insights/features/analytics/presentation/wi
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/branch_heatmap_card.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/branch_ranking_card.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/regional_contribution_donut_card.dart';
+import 'package:remas_land_executive_insights/shared/widgets/executive_refresh_wrapper.dart';
 import 'package:remas_land_executive_insights/features/dashboard/presentation/widgets/dashboard_bottom_nav.dart';
 
 /// Branch Analytics screen converted from the official Stitch HTML design.
@@ -94,8 +95,10 @@ class _BranchAnalyticsPageState extends State<BranchAnalyticsPage> {
                   animation: _controller,
                   builder: (context, _) {
                     final overview = _controller.overview;
-                    return SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+                    return ExecutiveRefreshWrapper(
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -118,6 +121,7 @@ class _BranchAnalyticsPageState extends State<BranchAnalyticsPage> {
                           BranchHeatmapCard(rows: overview.heatmapRows),
                         ],
                       ),
+                    ),
                     );
                   },
                 ),

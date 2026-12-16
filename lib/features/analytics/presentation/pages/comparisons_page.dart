@@ -12,6 +12,7 @@ import 'package:remas_land_executive_insights/features/analytics/presentation/wi
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/comparisons_benchmarks_card.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/comparisons_summary_row.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/comparisons_yoy_bar_card.dart';
+import 'package:remas_land_executive_insights/shared/widgets/executive_refresh_wrapper.dart';
 import 'package:remas_land_executive_insights/features/dashboard/presentation/widgets/dashboard_bottom_nav.dart';
 
 /// Comparisons screen converted from the official Stitch HTML design.
@@ -77,8 +78,10 @@ class _ComparisonsPageState extends State<ComparisonsPage> {
                   animation: _controller,
                   builder: (context, _) {
                     final overview = _controller.overview;
-                    return SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+                    return ExecutiveRefreshWrapper(
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -105,6 +108,7 @@ class _ComparisonsPageState extends State<ComparisonsPage> {
                           ),
                         ],
                       ),
+                    ),
                     );
                   },
                 ),

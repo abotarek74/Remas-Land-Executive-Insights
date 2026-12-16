@@ -13,6 +13,7 @@ import 'package:remas_land_executive_insights/features/analytics/presentation/wi
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/customer_new_vs_returning_card.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/customer_retention_trend_card.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/customer_segmentation_card.dart';
+import 'package:remas_land_executive_insights/shared/widgets/executive_refresh_wrapper.dart';
 import 'package:remas_land_executive_insights/features/dashboard/presentation/widgets/dashboard_bottom_nav.dart';
 
 /// Customer Analytics screen converted from the official Stitch HTML design.
@@ -94,8 +95,10 @@ class _CustomerAnalyticsPageState extends State<CustomerAnalyticsPage> {
                   animation: _controller,
                   builder: (context, _) {
                     final overview = _controller.overview;
-                    return SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+                    return ExecutiveRefreshWrapper(
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -124,6 +127,7 @@ class _CustomerAnalyticsPageState extends State<CustomerAnalyticsPage> {
                           ),
                         ],
                       ),
+                    ),
                     );
                   },
                 ),

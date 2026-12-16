@@ -11,6 +11,7 @@ import 'package:remas_land_executive_insights/features/analytics/presentation/wi
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/analytics_sub_nav_strip.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/targets_achievement_gauge_card.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/targets_milestones_card.dart';
+import 'package:remas_land_executive_insights/shared/widgets/executive_refresh_wrapper.dart';
 import 'package:remas_land_executive_insights/features/dashboard/presentation/widgets/dashboard_bottom_nav.dart';
 
 /// Performance & Targets screen converted from the official Stitch HTML design.
@@ -76,8 +77,10 @@ class _PerformanceTargetsPageState extends State<PerformanceTargetsPage> {
                   animation: _controller,
                   builder: (context, _) {
                     final overview = _controller.overview;
-                    return SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+                    return ExecutiveRefreshWrapper(
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -103,6 +106,7 @@ class _PerformanceTargetsPageState extends State<PerformanceTargetsPage> {
                           ),
                         ],
                       ),
+                    ),
                     );
                   },
                 ),

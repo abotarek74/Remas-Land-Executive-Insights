@@ -15,6 +15,7 @@ import 'package:remas_land_executive_insights/features/analytics/presentation/wi
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/payment_methods_donut_card.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/revenue_growth_area_card.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/sales_trend_line_card.dart';
+import 'package:remas_land_executive_insights/shared/widgets/executive_refresh_wrapper.dart';
 import 'package:remas_land_executive_insights/features/dashboard/presentation/widgets/dashboard_bottom_nav.dart';
 
 /// Sales Analytics screen converted from the official Stitch HTML design.
@@ -95,8 +96,10 @@ class _SalesAnalyticsPageState extends State<SalesAnalyticsPage> {
                   animation: _controller,
                   builder: (context, _) {
                     final overview = _controller.overview;
-                    return SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+                    return ExecutiveRefreshWrapper(
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -137,6 +140,7 @@ class _SalesAnalyticsPageState extends State<SalesAnalyticsPage> {
                           ),
                         ],
                       ),
+                    ),
                     );
                   },
                 ),

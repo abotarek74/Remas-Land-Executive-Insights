@@ -13,6 +13,7 @@ import 'package:remas_land_executive_insights/features/analytics/presentation/wi
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/financial_kpi_strip.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/financial_rev_exp_bar_card.dart';
 import 'package:remas_land_executive_insights/features/analytics/presentation/widgets/financial_waterfall_card.dart';
+import 'package:remas_land_executive_insights/shared/widgets/executive_refresh_wrapper.dart';
 import 'package:remas_land_executive_insights/features/dashboard/presentation/widgets/dashboard_bottom_nav.dart';
 
 /// Financial Analytics screen converted from the official Stitch HTML design.
@@ -94,8 +95,10 @@ class _FinancialAnalyticsPageState extends State<FinancialAnalyticsPage> {
                   animation: _controller,
                   builder: (context, _) {
                     final overview = _controller.overview;
-                    return SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+                    return ExecutiveRefreshWrapper(
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -121,6 +124,7 @@ class _FinancialAnalyticsPageState extends State<FinancialAnalyticsPage> {
                           ),
                         ],
                       ),
+                    ),
                     );
                   },
                 ),
